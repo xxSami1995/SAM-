@@ -1,0 +1,22 @@
+# SAM ERP - Caddy reverse proxy with automatic HTTPS (Let's Encrypt)
+# Replace the domain if needed. DNS A record must point to this server and ports 80/443 must be open.
+game.samalube-oil.com {
+	encode gzip zstd
+
+	# Django API, admin and its static files
+	@backend path /api/* /admin/* /static/*
+	handle @backend {
+		reverse_proxy 127.0.0.1:8000
+	}
+
+	# Next.js static build
+	handle {
+		root * C:/SAM/frontend/out
+		try_files {path} {path}/index.html /index.html
+		file_server
+	}
+
+	log {
+		output file C:/SAM/logs/caddy-access.log
+	}
+}
