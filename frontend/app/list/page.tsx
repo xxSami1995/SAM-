@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link, { go } from "@/components/A";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import Shell from "@/components/Shell";
@@ -150,7 +150,7 @@ function List() {
             </thead>
             <tbody>
               {data?.results?.map((row: any) => (
-                <tr key={row.id} onClick={() => router.push(`/form/?r=${r}&id=${row.id}`)}>
+                <tr key={row.id} onClick={() => go(router, `/form/?r=${r}&id=${row.id}`)}>
                   {res.list.map((c: string) => (
                     <td key={c} className={["decimal", "int"].includes(fmap[c]?.type) ? "num" : ""}><Cell meta={fmap[c]} row={row} name={c} /></td>
                   ))}

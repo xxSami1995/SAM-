@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/A";
 import { usePathname, useSearchParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { api, token } from "@/lib/api";

@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/A";
 import { Suspense, useRef, useState } from "react";
 import Shell from "@/components/Shell";
 import { api, download } from "@/lib/api";

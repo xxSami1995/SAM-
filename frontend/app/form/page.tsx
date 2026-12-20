@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link, { go } from "@/components/A";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import Shell from "@/components/Shell";
@@ -62,7 +62,7 @@ function Form() {
     try {
       const saved = isNew ? await api(`/r/${r}/`, { body: payload() }) : await api(`/r/${r}/${id}/`, { method: "PUT", body: payload() });
       toast(t("saved"));
-      if (isNew) router.replace(`/form/?r=${r}&id=${saved.id}`);
+      if (isNew) go(router, `/form/?r=${r}&id=${saved.id}`);
       else setRec(saved);
       return saved;
     } catch (e: any) {
@@ -76,7 +76,7 @@ function Form() {
     try {
       await api(`/r/${r}/${id}/`, { method: "DELETE" });
       toast(t("deleted"));
-      router.push(`/list/?r=${r}`);
+      go(router, `/list/?r=${r}`);
     } catch (e: any) {
       toast(e.message, "err");
     }
@@ -91,7 +91,7 @@ function Form() {
       toast(t("done"));
       if (x.created?.resource) {
         toast(`${t("created")} ${x.created.no}`);
-        router.push(`/form/?r=${x.created.resource}&id=${x.created.id}`);
+        go(router, `/form/?r=${x.created.resource}&id=${x.created.id}`);
       }
     } catch (e: any) {
       toast(e.message, "err");

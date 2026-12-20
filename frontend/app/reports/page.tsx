@@ -1,4 +1,5 @@
 "use client";
+import { go } from "@/components/A";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import Shell from "@/components/Shell";
@@ -26,7 +27,7 @@ function Reports() {
         <h1 className="page-title">{t("reports")}</h1>
         <div className="report-grid">
           {list.map((r: any) => (
-            <button key={r.key} className="card report-tile" onClick={() => router.push(`/reports/?k=${r.key}`)}>
+            <button key={r.key} className="card report-tile" onClick={() => go(router, `/reports/?k=${r.key}`)}>
               <b>{L(r.label)}</b><small className="muted">{L(schema.modules[r.module] || ["", ""])}</small>
             </button>
           ))}
@@ -41,7 +42,7 @@ function Reports() {
   return (
     <>
       <div className="page-head">
-        <div><a className="muted" onClick={() => router.push("/reports/")}>‹ {t("reports")}</a><h1 className="page-title">{L(rep.label)}</h1></div>
+        <div><a className="muted" onClick={() => go(router, "/reports/")}>‹ {t("reports")}</a><h1 className="page-title">{L(rep.label)}</h1></div>
         <div className="toolbar">
           <button className="btn" onClick={() => download(`/reports/${key}/` + qs({ ...params, fmt: "xlsx", lang }))}>{t("export")}</button>
           <button className="btn ghost" onClick={() => window.print()}>{t("print")}</button>
