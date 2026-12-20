@@ -18,7 +18,7 @@ function Form() {
   const router = useRouter();
   const r = sp.get("r") || "";
   const id = sp.get("id");
-  const { schema, t, L, toast, lang } = useApp();
+  const { schema, t, L, toast, lang, ask } = useApp();
   const res = schema?.resources?.[r];
   const [rec, setRec] = useState<any>(null);
   const [busy, setBusy] = useState(false);
@@ -72,7 +72,7 @@ function Form() {
     }
   };
   const del = async () => {
-    if (!confirm(t("confirmDelete"))) return;
+    if (!await ask(t("confirmDelete"))) return;
     try {
       await api(`/r/${r}/${id}/`, { method: "DELETE" });
       toast(t("deleted"));
@@ -82,7 +82,7 @@ function Form() {
     }
   };
   const act = async (a: any) => {
-    if (!confirm(`${t("confirmAction")}: ${L(a.label)}`)) return;
+    if (!await ask(`${t("confirmAction")}: ${L(a.label)}`)) return;
     setBusy(true);
     try {
       if (canEdit && rec.status === "draft") await api(`/r/${r}/${id}/`, { method: "PUT", body: payload() });

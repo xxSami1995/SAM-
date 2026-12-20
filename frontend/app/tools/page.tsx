@@ -6,14 +6,14 @@ import { api, download } from "@/lib/api";
 import { useApp } from "@/lib/app";
 
 function Tools() {
-  const { schema, t, L, toast } = useApp();
+  const { schema, t, L, toast, ask } = useApp();
   const ref = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   if (!schema) return null;
   const admin = schema.user.superuser || schema.user.role === "admin";
   const importable = Object.values(schema.resources).filter((r: any) => r.perms.includes("add") && !r.readonly_all && !r.lines);
   const restore = async (f: File) => {
-    if (!confirm(t("restoreWarn"))) return;
+    if (!await ask(t("restoreWarn"))) return;
     const fd = new FormData();
     fd.append("file", f);
     setBusy(true);

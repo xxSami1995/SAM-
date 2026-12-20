@@ -90,3 +90,7 @@ REST_FRAMEWORK = {
     "PAGE_SIZE": 25,
     "COERCE_DECIMAL_TO_STRING": False,
 }
+
+# Behind Caddy (HTTPS terminated at the proxy)
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+USE_X_FORWARDED_HOST = True

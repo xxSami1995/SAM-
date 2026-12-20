@@ -13,7 +13,7 @@ function List() {
   const sp = useSearchParams();
   const router = useRouter();
   const r = sp.get("r") || "";
-  const { schema, t, L, toast, lang } = useApp();
+  const { schema, t, L, toast, lang, ask } = useApp();
   const res = schema?.resources?.[r];
   const [data, setData] = useState<any>(null);
   const [search, setSearch] = useState("");
@@ -64,7 +64,7 @@ function List() {
     }
   };
   const runCollection = async (a: any) => {
-    if (!confirm(L(a.label) + "؟")) return;
+    if (!await ask(L(a.label) + "؟")) return;
     try {
       const x = await api(`/r/${r}/run/${a.name}/`, { method: "POST" });
       toast(`${t("done")} ${x.total !== undefined ? fmt(x.total, "money") : ""}`);

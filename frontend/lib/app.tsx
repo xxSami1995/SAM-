@@ -11,6 +11,7 @@ type Ctx = {
   L: (pair: any) => string;
   reload: () => Promise<void>;
   toast: (msg: string, kind?: "ok" | "err") => void;
+  ask: (msg: string) => Promise<boolean>;
 };
 
 const AppCtx = createContext<Ctx>(null as any);
@@ -19,6 +20,8 @@ export const useApp = () => useContext(AppCtx);
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [schema, setSchema] = useState<any>(null);
   const [lang, setLangState] = useState<"ar" | "en">("ar");
+  const [dialog, setDialog] = useState<{ msg: string; done: (v: boolean) => void } | null>(null);
+  const ask = (msg: string) => new Promise<boolean>((resolve) => setDialog({ msg, done: (v) => { setDialog(null); resolve(v); } }));
   const [toasts, setToasts] = useState<{ id: number; msg: string; kind: string }[]>([]);
 
   useEffect(() => {
@@ -51,8 +54,19 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <AppCtx.Provider value={{ schema, lang, setLang, t, L, reload, toast }}>
+    <AppCtx.Provider value={{ schema, lang, setLang, t, L, reload, toast, ask }}>
       {children}
+      {dialog && (
+        <div className="modal-back" onClick={() => dialog.done(false)}>
+          <div className="modal" onClick={(e) => e.stopPropagation()}>
+            <p>{dialog.msg}</p>
+            <div className="toolbar">
+              <button className="btn primary" autoFocus onClick={() => dialog.done(true)}>{lang === "ar" ? "تأكيد" : "Confirm"}</button>
+              <button className="btn ghost" onClick={() => dialog.done(false)}>{lang === "ar" ? "إلغاء" : "Cancel"}</button>
+            </div>
+          </div>
+        </div>
+      )}
       <div className="toasts">
         {toasts.map((x) => (
           <div key={x.id} className={"toast " + x.kind} onClick={() => setToasts((s) => s.filter((y) => y.id !== x.id))}>
