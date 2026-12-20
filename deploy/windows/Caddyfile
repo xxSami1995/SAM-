@@ -6,7 +6,7 @@ game.samalube-oil.com {
 	# Django API, admin and its static files
 	@backend path /api/* /admin/* /static/*
 	handle @backend {
-		reverse_proxy 127.0.0.1:8000
+		reverse_proxy 127.0.0.1:8010
 	}
 
 	# Next.js static build

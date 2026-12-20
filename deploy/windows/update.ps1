@@ -14,5 +14,5 @@ Set-Location "$Root\frontend"
 & npm ci
 & npm run build
 nssm restart SAM-API
-nssm restart SAM-Caddy
+if (Get-Service SAM-Caddy -ErrorAction SilentlyContinue) { nssm restart SAM-Caddy }
 Write-Host "SAM updated." -ForegroundColor Green

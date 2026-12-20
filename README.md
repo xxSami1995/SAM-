@@ -67,7 +67,8 @@ Tests: `python manage.py test erp`.
    C:\SAM\deploy\windows\install.ps1 -DbPassword "ChooseAStrongPassword"
    ```
    This installs Python, PostgreSQL 16, Node.js, Caddy and NSSM, creates the database, loads demo data (skip with `-NoDemo`),
-   builds the frontend, registers the `SAM-API` (waitress) and `SAM-Caddy` services, opens the firewall and schedules a daily backup at 02:00 into `C:\SAM\backups`.
+   builds the frontend, registers the `SAM-API` (waitress, port 8010) and `SAM-Caddy` services, opens the firewall and schedules a daily backup at 02:00 into `C:\SAM\backups`.
+   If the server already runs Caddy for other sites, add `-SharedCaddyfile "C:\path\to\Caddyfile"` so SAM is appended to it instead of installing a second Caddy.
 5. Open `https://game.samalube-oil.com`. Change the demo passwords from *Settings → Users*.
 
 Update later with `C:\SAM\deploy\windows\update.ps1 -Branch <branch>` (it backs up first).
